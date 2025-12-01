@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Notas</title>
+</head>
+<body>
+  <h1>Crear Nota</h1>
+
+  <input id="title" placeholder="Título" />
+  <textarea id="content" placeholder="Contenido"></textarea>
+  <button id="save-note">Guardar</button>
+
+  <script>
+    document.getElementById("save-note").addEventListener("click", () => {
+      console.log("Nota guardada"); 
+      document.body.innerHTML += "<p class='ok'>Nota creada</p>";
+    });
+  </script>
+</body>
+</html>

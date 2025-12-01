@@ -1,0 +1,449 @@
+{
+  "stats": {
+    "suites": 5,
+    "tests": 5,
+    "passes": 5,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-11-30T20:59:24.316Z",
+    "end": "2025-11-30T20:59:41.722Z",
+    "duration": 17406,
+    "testsRegistered": 5,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "6803e0d0-b1d4-4740-a63a-a20eff786269",
+      "title": "",
+      "fullFile": "",
+      "file": "",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "bdb5ec5e-0953-4dc1-a486-6db18518b52a",
+          "title": "Test: Crear nota",
+          "fullFile": "/workspaces/crud-notes-selenium1/tests/tests/createNote.test.js",
+          "file": "/tests/createNote.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Test: Crear nota\"",
+              "fullTitle": "Test: Crear nota \"before all\" hook in \"Test: Crear nota\"",
+              "timedOut": false,
+              "duration": 568,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder()\n  .forBrowser(\"chrome\")\n  .setChromeOptions(\n    new chrome.Options().addArguments(\n      \"--headless\",\n      \"--no-sandbox\",\n      \"--disable-dev-shm-usage\",\n      \"--disable-gpu\",\n      \"--window-size=1920,1080\"\n    )\n  )\n  .build();",
+              "err": {},
+              "uuid": "3e508d80-c75b-42b6-980d-43728dc2c2f8",
+              "parentUUID": "bdb5ec5e-0953-4dc1-a486-6db18518b52a",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Test: Crear nota\"",
+              "fullTitle": "Test: Crear nota \"after all\" hook in \"Test: Crear nota\"",
+              "timedOut": false,
+              "duration": 52,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) await driver.quit();",
+              "err": {},
+              "uuid": "365bcccf-75ae-444b-991c-5d5845373b53",
+              "parentUUID": "bdb5ec5e-0953-4dc1-a486-6db18518b52a",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Debe crear una nota correctamente",
+              "fullTitle": "Test: Crear nota Debe crear una nota correctamente",
+              "timedOut": false,
+              "duration": 514,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get(\"http://localhost:3000\");\nawait driver.findElement(By.id(\"title\")).sendKeys(\"Nota Selenium\");\nawait driver.findElement(By.id(\"content\")).sendKeys(\"Contenido de prueba\");\n// Captura del formulario lleno\nconst img1 = await driver.takeScreenshot();\nfs.writeFileSync(\"./screenshots/1_form_llenado.png\", img1, \"base64\");\n// Hacer submit del formulario (el botón NO tiene ID)\nawait driver.findElement(By.css(\"form button[type='submit']\")).click();\n// Esperar que aparezca un <li> con el texto\nawait driver.wait(\n  until.elementLocated(\n    By.xpath(\"//li[contains(text(), 'Nota Selenium')]\")\n  ),\n  5000\n);\n// Captura de la nota creada\nconst img2 = await driver.takeScreenshot();\nfs.writeFileSync(\"./screenshots/2_nota_creada.png\", img2, \"base64\");",
+              "err": {},
+              "uuid": "c65e787a-760b-4b4d-8d8b-dad06d7a3086",
+              "parentUUID": "bdb5ec5e-0953-4dc1-a486-6db18518b52a",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "c65e787a-760b-4b4d-8d8b-dad06d7a3086"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 514,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 30000
+        },
+        {
+          "uuid": "7e23e843-b85b-4aaf-bcdf-c2ab478dbc0a",
+          "title": "Test Negativo: Crear nota sin título",
+          "fullFile": "/workspaces/crud-notes-selenium1/tests/tests/createNoteNegative.test.js",
+          "file": "/tests/createNoteNegative.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Test Negativo: Crear nota sin título\"",
+              "fullTitle": "Test Negativo: Crear nota sin título \"before all\" hook in \"Test Negativo: Crear nota sin título\"",
+              "timedOut": false,
+              "duration": 544,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder()\n  .forBrowser(\"chrome\")\n  .setChromeOptions(\n    new chrome.Options().addArguments(\n      \"--headless\",\n      \"--no-sandbox\",\n      \"--disable-dev-shm-usage\",\n      \"--disable-gpu\",\n      \"--window-size=1920,1080\"\n    )\n  )\n  .build();",
+              "err": {},
+              "uuid": "c3b7fb1a-3564-4fc2-80b3-f1652f91d4c7",
+              "parentUUID": "7e23e843-b85b-4aaf-bcdf-c2ab478dbc0a",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Test Negativo: Crear nota sin título\"",
+              "fullTitle": "Test Negativo: Crear nota sin título \"after all\" hook in \"Test Negativo: Crear nota sin título\"",
+              "timedOut": false,
+              "duration": 52,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) await driver.quit();",
+              "err": {},
+              "uuid": "b4fb793c-35c1-491c-90b7-c668a93056bc",
+              "parentUUID": "7e23e843-b85b-4aaf-bcdf-c2ab478dbc0a",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "No debe permitir crear nota sin título",
+              "fullTitle": "Test Negativo: Crear nota sin título No debe permitir crear nota sin título",
+              "timedOut": false,
+              "duration": 479,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get(\"http://localhost:3000\");\nawait driver.findElement(By.id(\"content\")).sendKeys(\"Contenido sin título\");\nconst img1 = await driver.takeScreenshot();\nfs.writeFileSync(\"./screenshots/neg_1_form.png\", img1, \"base64\");\nawait driver.findElement(By.css(\"form button[type='submit']\")).click();\nconst img2 = await driver.takeScreenshot();\nfs.writeFileSync(\"./screenshots/neg_2_after_click.png\", img2, \"base64\");",
+              "err": {},
+              "uuid": "c927755b-6f46-40e8-aff9-2c26ce5b301f",
+              "parentUUID": "7e23e843-b85b-4aaf-bcdf-c2ab478dbc0a",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "c927755b-6f46-40e8-aff9-2c26ce5b301f"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 479,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 30000
+        },
+        {
+          "uuid": "19b755f4-5585-4288-8a51-6cb0ef3c5d03",
+          "title": "Test: Eliminar nota",
+          "fullFile": "/workspaces/crud-notes-selenium1/tests/tests/deleteNote.test.js",
+          "file": "/tests/deleteNote.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Test: Eliminar nota\"",
+              "fullTitle": "Test: Eliminar nota \"before all\" hook in \"Test: Eliminar nota\"",
+              "timedOut": false,
+              "duration": 543,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const res = await fetch(\"http://localhost:3000/api/notes\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({ title: \"Borrar!\", content: \"Eliminar\" }),\n});\nconst d = await res.json();\nnoteId = d.id;\ndriver = await new Builder()\n  .forBrowser(\"chrome\")\n  .setChromeOptions(\n    new chrome.Options().addArguments(\n      \"--headless\",\n      \"--no-sandbox\",\n      \"--disable-dev-shm-usage\",\n      \"--disable-gpu\",\n      \"--window-size=1920,1080\"\n    )\n  )\n  .build();",
+              "err": {},
+              "uuid": "f71a6621-e90c-42e5-8fc9-75650dca88c5",
+              "parentUUID": "19b755f4-5585-4288-8a51-6cb0ef3c5d03",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Test: Eliminar nota\"",
+              "fullTitle": "Test: Eliminar nota \"after all\" hook in \"Test: Eliminar nota\"",
+              "timedOut": false,
+              "duration": 53,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) await driver.quit();",
+              "err": {},
+              "uuid": "b6ff61f9-a016-4a0b-93af-b6b232df04e4",
+              "parentUUID": "19b755f4-5585-4288-8a51-6cb0ef3c5d03",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Debe eliminar la nota correctamente",
+              "fullTitle": "Test: Eliminar nota Debe eliminar la nota correctamente",
+              "timedOut": false,
+              "duration": 3302,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await fetch(`http://localhost:3000/api/notes/${noteId}`, {\n  method: \"DELETE\",\n});\nawait driver.get(\"http://localhost:3000\");\n// Se espera que NO exista\nlet exists = true;\ntry {\n  await driver.wait(\n    until.elementLocated(By.xpath(\"//li[contains(text(), 'Borrar!')]\")),\n    3000\n  );\n} catch {\n  exists = false;\n}\nconst img = await driver.takeScreenshot();\nfs.writeFileSync(\"./screenshots/delete_ok.png\", img, \"base64\");\nif (exists) throw new Error(\"La nota todavía aparece, no se eliminó\");",
+              "err": {},
+              "uuid": "501d19de-3a92-4642-851c-ddcf71744bdd",
+              "parentUUID": "19b755f4-5585-4288-8a51-6cb0ef3c5d03",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "501d19de-3a92-4642-851c-ddcf71744bdd"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 3302,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 30000
+        },
+        {
+          "uuid": "5be99bae-eabe-4306-8952-622bd94881de",
+          "title": "Test de límites: Nota muy larga",
+          "fullFile": "/workspaces/crud-notes-selenium1/tests/tests/limitNote.test.js",
+          "file": "/tests/limitNote.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Test de límites: Nota muy larga\"",
+              "fullTitle": "Test de límites: Nota muy larga \"before all\" hook in \"Test de límites: Nota muy larga\"",
+              "timedOut": false,
+              "duration": 532,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder()\n  .forBrowser(\"chrome\")\n  .setChromeOptions(\n    new chrome.Options().addArguments(\n      \"--headless\",\n      \"--no-sandbox\",\n      \"--disable-dev-shm-usage\",\n      \"--disable-gpu\",\n      \"--window-size=1920,1080\"\n    )\n  )\n  .build();",
+              "err": {},
+              "uuid": "f299118c-0564-4118-86a1-42977c4c03f7",
+              "parentUUID": "5be99bae-eabe-4306-8952-622bd94881de",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Test de límites: Nota muy larga\"",
+              "fullTitle": "Test de límites: Nota muy larga \"after all\" hook in \"Test de límites: Nota muy larga\"",
+              "timedOut": false,
+              "duration": 57,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) await driver.quit();",
+              "err": {},
+              "uuid": "fb63724a-7af3-4d37-a2d0-59e6f2764697",
+              "parentUUID": "5be99bae-eabe-4306-8952-622bd94881de",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Debe permitir o manejar notas extremadamente largas",
+              "fullTitle": "Test de límites: Nota muy larga Debe permitir o manejar notas extremadamente largas",
+              "timedOut": false,
+              "duration": 5841,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get(\"http://localhost:3000\");\nconst longText = \"A\".repeat(2000);\nawait driver.findElement(By.id(\"title\")).sendKeys(longText);\nawait driver.findElement(By.id(\"content\")).sendKeys(longText);\nconst img1 = await driver.takeScreenshot();\nfs.writeFileSync(\"./screenshots/limit_1.png\", img1, \"base64\");\nawait driver.findElement(By.css(\"button[type='submit']\")).click();\nconst img2 = await driver.takeScreenshot();\nfs.writeFileSync(\"./screenshots/limit_2.png\", img2, \"base64\");",
+              "err": {},
+              "uuid": "8c79fcd9-5376-486e-a885-7006d25258c8",
+              "parentUUID": "5be99bae-eabe-4306-8952-622bd94881de",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "8c79fcd9-5376-486e-a885-7006d25258c8"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 5841,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 30000
+        },
+        {
+          "uuid": "6f0f3ffd-528c-468f-82c0-8e902ba45510",
+          "title": "Test: Actualizar nota",
+          "fullFile": "/workspaces/crud-notes-selenium1/tests/tests/updateNote.test.js",
+          "file": "/tests/updateNote.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Test: Actualizar nota\"",
+              "fullTitle": "Test: Actualizar nota \"before all\" hook in \"Test: Actualizar nota\"",
+              "timedOut": false,
+              "duration": 778,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder()\n  .forBrowser(\"chrome\")\n  .setChromeOptions(\n    new chrome.Options().addArguments(\n      \"--headless=new\",\n      \"--no-sandbox\",\n      \"--disable-dev-shm-usage\",\n      \"--disable-gpu\",\n      \"--window-size=1920,1080\"\n    )\n  )\n  .build();",
+              "err": {},
+              "uuid": "eab4dee6-0f7d-4006-9d9f-3e44d14e2518",
+              "parentUUID": "6f0f3ffd-528c-468f-82c0-8e902ba45510",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Test: Actualizar nota\"",
+              "fullTitle": "Test: Actualizar nota \"after all\" hook in \"Test: Actualizar nota\"",
+              "timedOut": false,
+              "duration": 52,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) await driver.quit();",
+              "err": {},
+              "uuid": "75e99ea6-f731-468a-9b26-1195c58e8757",
+              "parentUUID": "6f0f3ffd-528c-468f-82c0-8e902ba45510",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Debe actualizar una nota correctamente",
+              "fullTitle": "Test: Actualizar nota Debe actualizar una nota correctamente",
+              "timedOut": false,
+              "duration": 4023,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get(\"http://localhost:3000\");\n// Crear nota inicial\nawait driver.findElement(By.id(\"title\")).sendKeys(\"Nota Original\");\nawait driver.findElement(By.id(\"content\")).sendKeys(\"Contenido Original\");\nawait driver.findElement(By.css(\"button[type='submit']\")).click();\nawait driver.sleep(1000);\n// Captura 1\nconst img1 = await driver.takeScreenshot();\nfs.writeFileSync(\"screenshots/1_nota_original.png\", img1, \"base64\");\n// Obtener total de notas (ID aproximado)\nconst initialList = await driver.findElements(By.css(\"#notesList li\"));\nconst newId = initialList.length;\nconst newTitle = \"Nota Actualizada\";\nconst newContent = \"Contenido Modificado\";\n// Ejecutar actualización vía fetch interno\nawait driver.executeScript(\n  (t, c, id) => {\n    return fetch(\"http://localhost:3000/api/notes/\" + id, {\n      method: \"PUT\",\n      headers: { \"Content-Type\": \"application/json\" },\n      body: JSON.stringify({ title: t, content: c })\n    });\n  },\n  newTitle,\n  newContent,\n  newId\n);\nawait driver.sleep(1200);\nawait driver.navigate().refresh();\nawait driver.sleep(1000);\n// RE-OBTENER el último <li> (solución al StaleElementReferenceError)\nconst updatedList = await driver.findElements(By.css(\"#notesList li\"));\nconst lastItem = updatedList[updatedList.length - 1];\n// Captura 2\nconst img2 = await driver.takeScreenshot();\nfs.writeFileSync(\"screenshots/2_nota_actualizada.png\", img2, \"base64\");\nconst textAfter = await lastItem.getText();\nif (!textAfter.includes(\"Actualizada\")) {\n  throw new Error(\"La nota no se actualizó correctamente.\");\n}",
+              "err": {},
+              "uuid": "16fa6503-a0a6-49b9-a364-3cf8cff51f56",
+              "parentUUID": "6f0f3ffd-528c-468f-82c0-8e902ba45510",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "16fa6503-a0a6-49b9-a364-3cf8cff51f56"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 4023,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 40000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.7.5"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "crud-report",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "mochawesome-report",
+        "reportFilename": "crud-report"
+      },
+      "version": "6.3.2"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "tests",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "chromedriver": "^142.0.3",
+    "mocha": "^11.7.5",
+    "node-fetch": "^3.3.2",
+    "selenium-webdriver": "^4.38.0"
+  },
+  "devDependencies": {
+    "marge": "^1.0.1",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^5.1.0"
+  }
+}

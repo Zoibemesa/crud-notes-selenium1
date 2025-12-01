@@ -1,0 +1,17 @@
+{
+  "name": "crud-notes-selenium1",
+  "version": "1.0.0",
+  "description": "CRUD de notas para automatización con Selenium",
+  "main": "src/app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "chai": "^6.2.1"
+  }
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD Notes</title>
+</head>
+<body>
+    <h1>Notas</h1>
+
+    <form id="noteForm">
+        <input type="text" id="title" placeholder="Título" required>
+        <input type="text" id="content" placeholder="Contenido" required>
+        <button type="submit">Crear Nota</button>
+    </form>
+
+    <h2>Listado de notas</h2>
+    <ul id="notesList"></ul>
+
+    <script>
+        const API_URL = "http://localhost:3000/api/notes";
+
+        async function loadNotes() {
+            const res = await fetch(API_URL);
+            const notes = await res.json();
+
+            const list = document.getElementById("notesList");
+            list.innerHTML = "";
+
+            notes.forEach(n => {
+                const li = document.createElement("li");
+                li.textContent = `${n.title} - ${n.content}`;
+                list.appendChild(li);
+            });
+        }
+
+        document.getElementById("noteForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const title = document.getElementById("title").value;
+            const content = document.getElementById("content").value;
+
+            await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ title, content })
+            });
+
+            document.getElementById("noteForm").reset();
+
+            // recargar lista
+            await loadNotes();
+        });
+
+        // cargar al iniciar
+        loadNotes();
+    </script>
+<script> 
+if (!localStorage.getItem("logged")) { window.location.href = "/login.html"; } 
+</script>
+</body>
+</html>
